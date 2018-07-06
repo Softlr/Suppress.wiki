@@ -5,9 +5,34 @@
 1. Go to *Rules* section, mark *C#* as *Language* and specific analyzer as *Repository*, expand the list until all rules are visible. Restart SonarQube if needed.
 1. [jQueryfy](https://www.learningjquery.com/2006/12/jquerify-bookmarklet) the page.
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
+
+## SonarQube
 ```
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/csharpsquid:/, '');
+  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
+  console.log('public const string ' + id + ' = "' + id + ':' + name + '";')
+});
+```
+
+## FxCop
+```
+jQuery('.coding-rule').each(function() {
+  var text = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
+  var regex = /(CA\d+): (.*)/
+  if (regex.test(text)) {
+    var textMatch = text.match(regex);
+    var id = textMatch[1];
+    var name = textMatch[2];
+    console.log('public const string ' + id + ' = "' + id + ':' + name + '";')
+  }
+});
+```
+
+## CodeCracker
+```
+jQuery('.coding-rule').each(function() {
+  var id = jQuery(this).data('rule').replace(/roslyn.codecracker.csharp.cs:/, '');
   var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
   console.log('public const string ' + id + ' = "' + id + ':' + name + '";')
 });
