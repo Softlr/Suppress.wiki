@@ -1,4 +1,5 @@
-# SonarQube, Code Cracker, FxCop
+# Extracting rule IDs and names
+## SonarQube, Code Cracker, FxCop
 
 1. Install local [SonarQube](https://www.sonarqube.org/downloads)
 1. Install *SonarC#*, *CodeCracker for C#* and *FxCop* plugins.
@@ -6,7 +7,7 @@
 1. [jQueryfy](https://www.learningjquery.com/2006/12/jquerify-bookmarklet) the page.
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
-## SonarQube
+### SonarQube
 ```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/csharpsquid:/, '');
@@ -16,7 +17,7 @@ jQuery('.coding-rule').each(function() {
 });
 ```
 
-## FxCop
+### FxCop
 ```js
 jQuery('.coding-rule').each(function() {
   var text = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ')
@@ -31,7 +32,7 @@ jQuery('.coding-rule').each(function() {
 });
 ```
 
-## CodeCracker
+### CodeCracker
 ```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/roslyn.codecracker.csharp.cs:/, '');
@@ -41,7 +42,7 @@ jQuery('.coding-rule').each(function() {
 });
 ```
 
-# StyleCop.Analyzers
+## StyleCop.Analyzers
 1. Go to [StyleCopAnalyzers Status page](https://dotnetanalyzers.github.io/StyleCopAnalyzers/)
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
