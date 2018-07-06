@@ -10,7 +10,8 @@
 ```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/csharpsquid:/, '');
-  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
+  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ')
+    .replace(/  {...}/g, '{...}').trim();
   console.log('public const string ' + id + ' = "' + id + ':' + name + '";')
 });
 ```
@@ -18,7 +19,8 @@ jQuery('.coding-rule').each(function() {
 ## FxCop
 ```js
 jQuery('.coding-rule').each(function() {
-  var text = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
+  var text = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ')
+    .replace(/  {...}/g, '{...}').trim();
   var regex = /(CA\d+): (.*)/
   if (regex.test(text)) {
     var textMatch = text.match(regex);
@@ -33,7 +35,8 @@ jQuery('.coding-rule').each(function() {
 ```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/roslyn.codecracker.csharp.cs:/, '');
-  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
+  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ')
+    .replace(/  {...}/g, '{...}').trim();
   console.log('public const string ' + id + ' = "' + id + ':' + name + '";');
 });
 ```
