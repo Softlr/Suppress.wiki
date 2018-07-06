@@ -7,7 +7,7 @@
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
 ## SonarQube
-```
+```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/csharpsquid:/, '');
   var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
@@ -16,7 +16,7 @@ jQuery('.coding-rule').each(function() {
 ```
 
 ## FxCop
-```
+```js
 jQuery('.coding-rule').each(function() {
   var text = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
   var regex = /(CA\d+): (.*)/
@@ -30,7 +30,7 @@ jQuery('.coding-rule').each(function() {
 ```
 
 ## CodeCracker
-```
+```js
 jQuery('.coding-rule').each(function() {
   var id = jQuery(this).data('rule').replace(/roslyn.codecracker.csharp.cs:/, '');
   var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ').replace(/  {...}/g, '{...}').trim();
@@ -42,7 +42,7 @@ jQuery('.coding-rule').each(function() {
 1. Go to [StyleCopAnalyzers Status page](https://dotnetanalyzers.github.io/StyleCopAnalyzers/)
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
-```
+```js
 jQuery('#renderedDiagnostics tr').each(function() {
   var id = $(this).children('td:eq(1)').text().trim();
   var name = $(this).children('td:eq(2)').text().trim();
