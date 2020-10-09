@@ -8,13 +8,14 @@
 1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
 ### SonarQube
-```js
-jQuery('.coding-rule').each(function() {
-  var id = jQuery(this).data('rule').replace(/csharpsquid:/, '');
-  var name = jQuery(this).find('a').text().replace(/"/g, '').replace(/  /g, ' ')
-    .replace(/  {...}/g, '{...}').trim();
-  console.log('public const string ' + id + ' = "' + id + ':' + name + '";')
-});
+```ps
+cls
+$res = Invoke-RestMethod 'https://sonarcloud.io/api/rules/search?languages=cs&organization=sonarsource&ps=500&s=key'
+$res.rules | ? { $_.key -notlike 'common-cs*' } | % {
+  $key = (($_.key -replace 'csharpsquid:', '') -replace 'roslyn.sonaranalyzer.security.cs:', '')
+  $name = '{0}:{1}' -f $key, (($_.name -replace '"', ''), -replace '  ', ' ')
+  'public const string {0} = "{1}";' -f $key, $name
+}
 ```
 
 ### FxCop
