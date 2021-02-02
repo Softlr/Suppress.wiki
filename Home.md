@@ -1,13 +1,6 @@
 # Extracting rule IDs and names
-## SonarQube, Code Cracker, FxCop
+## SonarCloud
 
-1. Install local [SonarQube](https://www.sonarqube.org/downloads)
-1. Install *SonarC#*, *CodeCracker for C#* and *FxCop* plugins.
-1. Go to *Rules* section, mark *C#* as *Language* and specific analyzer as *Repository*, expand the list until all rules are visible. Restart SonarQube if needed.
-1. [jQueryfy](https://www.learningjquery.com/2006/12/jquerify-bookmarklet) the page.
-1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
-
-### SonarQube
 ```ps
 cls
 $res = Invoke-RestMethod 'https://sonarcloud.io/api/rules/search?languages=cs&organization=sonarsource&ps=500&s=key'
@@ -17,6 +10,14 @@ $res.rules | ? { $_.key -notlike 'common-cs*' } | % {
   'public const string {0} = "{1}";' -f $key, $name
 }
 ```
+
+## Code Cracker, FxCop
+
+1. Install local [SonarQube](https://www.sonarqube.org/downloads)
+1. Install *CodeCracker for C#* and *FxCop* plugins.
+1. Go to *Rules* section, mark *C#* as *Language* and specific analyzer as *Repository*, expand the list until all rules are visible. Restart SonarQube if needed.
+1. [jQueryfy](https://www.learningjquery.com/2006/12/jquerify-bookmarklet) the page.
+1. Run the following script and copy the extracted rules from the console (there may be some trash at the begining of each line - nothing that simple text replace couldn't handle).
 
 ### FxCop
 ```js
