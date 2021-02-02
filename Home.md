@@ -13,7 +13,7 @@ cls
 $res = Invoke-RestMethod 'https://sonarcloud.io/api/rules/search?languages=cs&organization=sonarsource&ps=500&s=key'
 $res.rules | ? { $_.key -notlike 'common-cs*' } | % {
   $key = (($_.key -replace 'csharpsquid:', '') -replace 'roslyn.sonaranalyzer.security.cs:', '')
-  $name = '{0}:{1}' -f $key, (($_.name -replace '"', ''), -replace '  ', ' ')
+  $name = '{0}:{1}' -f $key, (($_.name -replace '"', '') -replace '  ', ' ')
   'public const string {0} = "{1}";' -f $key, $name
 }
 ```
